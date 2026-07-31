@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Speech-to-Text Transcription</title>
+    <meta
+      name="description"
+      content="Upload audio or record your voice to transcribe speech into text with Python and Flask."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-card">
+        <header class="hero-header">
+          <span class="badge">AI Voice Processing</span>
+          <h1>Speech-to-Text Transcription</h1>
+          <p>
+            Convert spoken audio into polished text using Python, Flask, and Google Speech Recognition.
+          </p>
+        </header>
+
+        <form id="transcription-form" class="app-form" enctype="multipart/form-data">
+          <div id="drop-zone" class="drop-zone">
+            <input
+              id="audio-file"
+              name="audio"
+              type="file"
+              accept=".wav,.mp3,.flac,.ogg,.m4a,.webm"
+              hidden
+            />
+            <div class="drop-zone-content">
+              <div class="drop-icon">🎙️</div>
+              <h2>Drag & drop your audio</h2>
+              <p>or browse from your computer</p>
+              <button type="button" id="browse-button" class="secondary-btn">Browse File</button>
+            </div>
+          </div>
+
+          <div class="meta-row">
+            <span id="selected-file-name">No file selected</span>
+            <span class="formats">WAV, MP3, FLAC, OGG, M4A, WEBM</span>
+          </div>
+
+          <div class="action-row">
+            <button type="button" id="record-button" class="ghost-btn">Start Live Speech</button>
+            <button type="submit" id="transcribe-button" class="primary-btn">Transcribe Audio</button>
+            <button type="button" id="reset-button" class="secondary-btn">Reset</button>
+          </div>
+
+          <p class="helper-text">
+            Live speech-to-text works best in Chrome or Edge and uses your browser microphone directly.
+          </p>
+
+          <div id="status-message" class="status-message" role="status" aria-live="polite">
+            Choose an audio file or record a short message to begin.
+          </div>
+
+          <div class="output-section">
+            <div class="output-header">
+              <h3>Transcription Output</h3>
+              <div class="output-actions">
+                <button type="button" id="copy-button" class="tiny-btn">Copy Text</button>
+                <button type="button" id="download-button" class="tiny-btn">Download TXT</button>
+              </div>
+            </div>
+            <textarea
+              id="transcription-output"
+              placeholder="Your transcription will appear here..."
+            ></textarea>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+Flask>=3.0.0
+SpeechRecognition>=3.10.0
+PyAudio>=0.2.14; platform_system != "Windows"
+pydub>=0.25.1
+Werkzeug>=3.0.0
+numpy>=1.26.0
